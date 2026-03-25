@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kompoz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kompoz.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 1 — AUTH
+════════════════════════════════════════ -->
+<div class="screen active" id="screen-auth">
+  <div class="auth-split">
+    <div class="auth-left">
+      <div>
+        <div class="auth-logo">komp<span>oz</span></div>
+        <div class="auth-tagline">Make your sound</div>
+      </div>
+      <div class="auth-art">
+        <div class="auth-art-grid" id="authArtGrid"></div>
+      </div>
+      <div class="auth-credit">Browser-based music studio</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form">
+        <h2>Welcome.</h2>
+        <div class="sub">Start making music — no installs, no excuses.</div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="authMode('login',this)">Sign In</button>
+          <button class="auth-tab" onclick="authMode('signup',this)">Create Account</button>
+        </div>
+        <div id="auth-login-fields">
+          <div class="form-group">
+            <label>Username</label>
+            <input id="li-user" placeholder="your username" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input id="li-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+        </div>
+        <div id="auth-signup-fields" style="display:none">
+          <div class="form-group">
+            <label>Username</label>
+            <input id="su-user" placeholder="choose a username" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label>Display Name</label>
+            <input id="su-name" placeholder="what should we call you?">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input id="su-pass" type="password" placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label>Pick your avatar</label>
+            <div class="avatar-pick" id="avatarPick"></div>
+          </div>
+        </div>
+        <div class="auth-err" id="authErr"></div>
+        <button class="auth-submit" id="authSubmitBtn" onclick="handleAuth()">Sign In →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 2 — ONBOARDING
+════════════════════════════════════════ -->
+<div class="screen" id="screen-onboard">
+  <div class="onboard-wrap">
+    <div class="onboard-greet">Hey <strong id="onboardName">there</strong> 👋 here's how Kompoz works —</div>
+    <div class="onboard-logo">komp<span>oz</span></div>
+    <div class="onboard-sub">four stages. one song.</div>
+    <div class="onboard-steps">
+      <div class="onboard-step">
+        <div class="onboard-step-num">01</div>
+        <div class="onboard-step-icon">🥁</div>
+        <div class="onboard-step-title">Beat Lab</div>
+        <div class="onboard-step-desc">Build loops — drums, keys, bass, guitar, synth, chords. Save as many as you need.</div>
+        <div class="onboard-step-bar" style="background:#1e5cbf"></div>
+      </div>
+      <div class="onboard-step">
+        <div class="onboard-step-num">02</div>
+        <div class="onboard-step-icon">🎛️</div>
+        <div class="onboard-step-title">Arrange</div>
+        <div class="onboard-step-desc">Stack your loops into sections — Verse, Chorus, Drop, Bridge — in any order you want.</div>
+        <div class="onboard-step-bar" style="background:#287a42"></div>
+      </div>
+      <div class="onboard-step">
+        <div class="onboard-step-num">03</div>
+        <div class="onboard-step-icon">🎤</div>
+        <div class="onboard-step-title">Layer</div>
+        <div class="onboard-step-desc">Write your lyrics. Record vocals. Import samples and extra sounds.</div>
+        <div class="onboard-step-bar" style="background:#b87200"></div>
+      </div>
+      <div class="onboard-step">
+        <div class="onboard-step-num">04</div>
+        <div class="onboard-step-icon">📦</div>
+        <div class="onboard-step-title">Export</div>
+        <div class="onboard-step-desc">Download your beat, your arrangement, or the whole song — whenever you're ready.</div>
+        <div class="onboard-step-bar" style="background:#5838a8"></div>
+      </div>
+    </div>
+    <button class="onboard-cta" onclick="enterStudio()">
+      Drop The Beat
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+        <path d="M13 1L19 7L13 13M1 7H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 3 — STUDIO
+════════════════════════════════════════ -->
+<div class="screen" id="screen-studio">
+
+  <!-- NAV -->
+  <nav class="studio-nav">
+    <div class="nav-brand">
+      <div class="dot"></div>kompoz
+    </div>
+    <div class="nav-stages">
+      <button class="nav-stage active" onclick="switchStage('beatlab',this)">
+        <span class="stage-num">01</span>Beat Lab
+      </button>
+      <button class="nav-stage" onclick="switchStage('arrange',this)">
+        <span class="stage-num">02</span>Arrange
+      </button>
+      <button class="nav-stage" onclick="switchStage('layer',this)">
+        <span class="stage-num">03</span>Layer
+      </button>
+      <button class="nav-stage" onclick="switchStage('export',this)">
+        <span class="stage-num">04</span>Export
+      </button>
+    </div>
+    <div class="nav-right">
+      <div class="save-dot" id="saveDot" title="Autosaved"></div>
+      <div class="nav-avatar" id="navAvatar" onclick="toggleAvatarMenu()">
+        <span id="navAvatarEmoji">🎧</span>
+        <div class="avatar-menu" id="avatarMenu">
+          <div class="avatar-menu-name" id="menuDispName">–</div>
+          <div class="avatar-menu-user" id="menuUsername">–</div>
+          <button class="avatar-menu-item" onclick="goOnboard()">📖 How it works</button>
+          <button class="avatar-menu-item danger" onclick="logout()">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── STAGE 1: BEAT LAB ─── -->
+  <div class="stage active" id="stage-beatlab">
+
+    <div class="card">
+      <div class="row">
+        <button class="play-btn" onclick="togglePlay()">
+          <svg width="13" height="15" viewBox="0 0 13 15" id="playIconSvg">
+            <polygon id="playIcon" points="0,0 13,7.5 0,15" fill="#fff"/>
+            <rect id="pauseBar1" x="0" y="0" width="4" height="15" fill="#fff" style="display:none"/>
+            <rect id="pauseBar2" x="7" y="0" width="4" height="15" fill="#fff" style="display:none"/>
+          </svg>
+        </button>
+        <div class="bpm-wrap">BPM
+          <input type="range" min="60" max="180" value="90" id="bpmSlider" oninput="setBpm(this.value)">
+          <span class="bpm-num" id="bpmVal">90</span>
+        </div>
+        <div class="step-dots" id="stepDots"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inst-tabs">
+        <button class="itab active" onclick="showInstTab('drums',this)">🥁 Drums</button>
+        <button class="itab" onclick="showInstTab('piano',this)">🎹 Piano</button>
+        <button class="itab" onclick="showInstTab('guitar',this)">🎸 Guitar</button>
+        <button class="itab" onclick="showInstTab('chords',this)">🎵 Chords</button>
+        <button class="itab" onclick="showInstTab('synth',this)">🌊 Synth</button>
+        <button class="itab" onclick="showInstTab('bass',this)">🔉 Bass</button>
+      </div>
+      <div id="itab-drums">
+        <div class="drum-grid">
+          <div class="drum-row"><span class="drum-lbl">Kick</span><div class="steps" id="seq-kick"></div></div>
+          <div class="drum-row"><span class="drum-lbl">Snare</span><div class="steps" id="seq-snare"></div></div>
+          <div class="drum-row"><span class="drum-lbl">Hi-Hat</span><div class="steps" id="seq-hihat"></div></div>
+          <div class="drum-row"><span class="drum-lbl">Clap</span><div class="steps" id="seq-clap"></div></div>
+        </div>
+        <p class="hint" style="margin-top:10px">Click squares to place drum hits. 4 groups of 4 = one bar of music.</p>
+      </div>
+      <div id="itab-piano"  style="display:none"><div id="piano-wrap"></div></div>
+      <div id="itab-guitar" style="display:none"><div id="guitar-wrap"></div></div>
+      <div id="itab-chords" style="display:none"><div id="chords-wrap"></div></div>
+      <div id="itab-synth"  style="display:none"><div id="synth-wrap"></div></div>
+      <div id="itab-bass"   style="display:none"><div id="bass-wrap"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:12px">
+        <span class="lbl">Mixer</span>
+        <span class="hint" style="margin-left:8px">— M mutes a channel</span>
+      </div>
+      <div class="mixer" id="mixerEl"></div>
+    </div>
+
+    <div class="card">
+      <p class="lbl" style="margin-bottom:10px">Save this loop</p>
+      <div class="save-bar">
+        <input id="trackNameInput" placeholder="e.g. Main Beat, Verse Loop, Chorus Drop…" maxlength="40">
+        <button class="btn primary" onclick="saveTrack()">Save Loop</button>
+        <button class="btn" onclick="clearAllNotes()">Clear All</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Name your loop and save it. Saved loops appear below and in Arrange.</p>
+      <div class="saved-loops" id="savedLoopsList"></div>
+    </div>
+  </div>
+
+  <!-- ─── STAGE 2: ARRANGE ─── -->
+  <div class="stage" id="stage-arrange">
+    <div class="card">
+      <div class="card-title">Arrange your song</div>
+      <p class="hint">Select a loop from the left, then click "+ Add Loop" on a section. Create sections in any order — name them anything. Add FX sparks on top of any section.</p>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <span class="lbl">One-shot FX</span>
+        <span class="hint" style="margin-left:8px">— select one, then click a section's "+ FX" to place it</span>
+      </div>
+      <div class="fx-selector" id="fxSelector"></div>
+    </div>
+
+    <div class="arrange-layout">
+      <div>
+        <p class="lbl" style="margin-bottom:10px">Your Loops</p>
+        <div class="loops-sidebar" id="loopsSidebar">
+          <p style="font-size:10px;color:var(--muted)" id="noLoopsMsg">No loops yet — go to Beat Lab and save one.</p>
+        </div>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:12px">
+          <span class="lbl">Song Structure</span>
+          <div style="margin-left:auto;display:flex;gap:6px">
+            <button class="btn primary" onclick="arrPlay()">▶ Play</button>
+            <button class="btn" onclick="arrStop()">■ Stop</button>
+          </div>
+        </div>
+        <div id="arrSections"></div>
+        <button class="arr-section-add" onclick="addArrSection()">+ Add Section</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── STAGE 3: LAYER ─── -->
+  <div class="stage" id="stage-layer">
+    <div class="card">
+      <div class="card-title">Lyrics</div>
+      <p class="hint" style="margin-bottom:12px">Write your lyrics. Use tags like <code>[Verse]</code> <code>[Chorus]</code> to organise.</p>
+      <textarea class="lyrics-area" id="lyricsBox"
+        placeholder="[Verse 1]&#10;&#10;&#10;[Chorus]&#10;&#10;&#10;[Bridge]"
+        oninput="autoSave()"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Record Vocals</div>
+      <p class="hint" style="margin-bottom:12px">Hit record — your track plays in the background. Sing, rap, hum. Record multiple takes.</p>
+      <div class="rec-controls" style="margin-bottom:14px">
+        <button class="rec-btn" id="vocalRecBtn" onclick="toggleVocalRec()">● Record</button>
+        <span id="recTimer" style="font-size:11px;color:var(--muted)"></span>
+        <button class="btn" onclick="playVocals()">▶ Play Back</button>
+        <button class="btn danger" onclick="clearVocals()">✕ Clear All</button>
+      </div>
+      <div class="vocal-tracks" id="vocalTracks">
+        <p style="font-size:10px;color:var(--muted);text-align:center;padding:16px">No takes yet — hit Record to start</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Import Audio</div>
+      <p class="hint" style="margin-bottom:12px">Drag in samples, loops, or any sound file you want to layer over your track.</p>
+      <div class="import-zone" onclick="document.getElementById('importAudio').click()">
+        <p>Click to import an audio file (MP3, WAV, OGG, M4A)</p>
+        <input type="file" id="importAudio" accept="audio/*" multiple style="display:none" onchange="handleImport(this)">
+      </div>
+      <div class="imported-list" id="importedList"></div>
+    </div>
+  </div>
+
+  <!-- ─── STAGE 4: EXPORT ─── -->
+  <div class="stage" id="stage-export">
+    <div class="card">
+      <div class="card-title">Export your work</div>
+      <p class="hint">Choose what to export. You can export at any stage — just the beat, the arrangement, or the full song with vocals.</p>
+    </div>
+    <div class="export-grid">
+      <div class="export-card sel" id="exp-beat" onclick="selExport('beat',this)">
+        <div class="export-card-icon">🥁</div>
+        <div class="export-card-title">Beat Only</div>
+        <div class="export-card-desc">Export your current loop from Beat Lab as a standalone audio file.</div>
+      </div>
+      <div class="export-card" id="exp-arr" onclick="selExport('arr',this)">
+        <div class="export-card-icon">🎛️</div>
+        <div class="export-card-title">Arrangement</div>
+        <div class="export-card-desc">Export the full song structure you built in Arrange — no vocals.</div>
+      </div>
+      <div class="export-card" id="exp-full" onclick="selExport('full',this)">
+        <div class="export-card-icon">🎵</div>
+        <div class="export-card-title">Full Song</div>
+        <div class="export-card-desc">Arrangement + vocal takes + imported audio layered together.</div>
+      </div>
+      <div class="export-card" id="exp-vocals" onclick="selExport('vocals',this)">
+        <div class="export-card-icon">🎤</div>
+        <div class="export-card-title">Vocals Only</div>
+        <div class="export-card-desc">Export just your vocal recordings as a single audio file.</div>
+      </div>
+    </div>
+    <div>
+      <button class="export-btn" onclick="startExport()">
+        <span id="exportBtnLabel">Download</span>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 1V9M8 9L4 5M8 9L12 5M1 11H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="export-progress" id="exportProgress">
+        <div class="lbl">Recording audio…</div>
+        <div class="export-bar-wrap"><div class="export-bar" id="exportBar"></div></div>
+        <div class="export-log" id="exportLog"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #screen-studio -->
+
+<div class="statusbar" id="status" style="display:none">welcome</div>
+
+<script src="kompoz.js"></script>
+</body>
+</html>
